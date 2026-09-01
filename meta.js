@@ -1,1 +1,1 @@
-const standDaten = "August 2026";
+const standDaten = "September 2026";

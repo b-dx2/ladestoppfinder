@@ -33,6 +33,17 @@
     "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>EnBW Energie Baden-Württemberg AG</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>McDonald's</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 50m</div>"
   },
   {
+    "lat": 47.2731787,
+    "lon": 9.6177433,
+    "charger_id": "enbw",
+    "food_id": "mcdonald",
+    "title": "Hub Rankweil",
+    "badge_class": "bg-enbw",
+    "note": "194m zu McDonald's",
+    "popup_name": "Hub Rankweil",
+    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>Hub Rankweil</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>McDonald's</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 194m</div>"
+  },
+  {
     "lat": 47.3661491,
     "lon": 9.6591568,
     "charger_id": "ionity",
@@ -572,6 +583,28 @@
     "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>Allego</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>Burger King</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 58m</div>"
   },
   {
+    "lat": 48.0583003,
+    "lon": 10.8476176,
+    "charger_id": "ionity",
+    "food_id": "mcdonald",
+    "title": "ionity",
+    "badge_class": "bg-ionity",
+    "note": "47m zu McDonald's",
+    "popup_name": "ionity",
+    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>ionity</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>McDonald's</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 47m</div>"
+  },
+  {
+    "lat": 48.0592577,
+    "lon": 10.8467704,
+    "charger_id": "ionity",
+    "food_id": "mcdonald",
+    "title": "Ionity",
+    "badge_class": "bg-ionity",
+    "note": "44m zu McDonald's",
+    "popup_name": "Ionity",
+    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>Ionity</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>McDonald's</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 44m</div>"
+  },
+  {
     "lat": 48.0939772,
     "lon": 11.2824625,
     "charger_id": "tesla",
@@ -600,9 +633,9 @@
     "food_id": "burger-king",
     "title": "IONITY Holzkirchen Süd",
     "badge_class": "bg-ionity",
-    "note": "25m zu Burger King Holzkirchen",
+    "note": "25m zu Burger King",
     "popup_name": "IONITY Holzkirchen Süd",
-    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>IONITY Holzkirchen Süd</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>Burger King Holzkirchen</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 25m</div>"
+    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>IONITY Holzkirchen Süd</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>Burger King</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 25m</div>"
   },
   {
     "lat": 48.0396641,
@@ -737,6 +770,17 @@
     "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>EnBW</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>Subway</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 71m</div>"
   },
   {
+    "lat": 47.8279017,
+    "lon": 11.9032667,
+    "charger_id": "tesla",
+    "food_id": "kfc",
+    "title": "Irschenberg Wendling Supercharger",
+    "badge_class": "bg-tesla",
+    "note": "46m zu KFC",
+    "popup_name": "Irschenberg Wendling Supercharger",
+    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>Irschenberg Wendling Supercharger</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>KFC</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 46m</div>"
+  },
+  {
     "lat": 47.6125942,
     "lon": 12.2006039,
     "charger_id": "enbw",
@@ -851,22 +895,22 @@
     "lon": 13.0006423,
     "charger_id": "tesla",
     "food_id": "burger-king",
-    "title": "Berchtesgaden Supercharger",
+    "title": "Tesla Supercharger",
     "badge_class": "bg-tesla",
-    "note": "196m zu Burger King",
-    "popup_name": "Berchtesgaden Supercharger",
-    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>Berchtesgaden Supercharger</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>Burger King</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 196m</div>"
+    "note": "199m zu Burger King",
+    "popup_name": "Tesla Supercharger",
+    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>Tesla Supercharger</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>Burger King</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 199m</div>"
   },
   {
     "lat": 47.6267359,
     "lon": 13.0005417,
     "charger_id": "aral",
     "food_id": "burger-king",
-    "title": "Berchtesgaden Supercharger",
+    "title": "Aral Pulse",
     "badge_class": "bg-aral",
-    "note": "185m zu Burger King",
-    "popup_name": "Berchtesgaden Supercharger",
-    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>Berchtesgaden Supercharger</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>Burger King</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 185m</div>"
+    "note": "188m zu Burger King",
+    "popup_name": "Aral Pulse",
+    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>Aral Pulse</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>Burger King</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 188m</div>"
   },
   {
     "lat": 47.7642736,
@@ -880,26 +924,26 @@
     "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>EnBW Energie Baden-Württemberg AG</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>Burger King</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 76m</div>"
   },
   {
-    "lat": 47.7641648,
-    "lon": 12.9043624,
+    "lat": 47.76408,
+    "lon": 12.9043165,
     "charger_id": "tesla",
     "food_id": "burger-king",
     "title": "Piding Supercharger",
     "badge_class": "bg-tesla",
-    "note": "23m zu Burger King",
+    "note": "32m zu Burger King",
     "popup_name": "Piding Supercharger",
-    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>Piding Supercharger</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>Burger King</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 23m</div>"
+    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>Piding Supercharger</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>Burger King</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 32m</div>"
   },
   {
-    "lat": 47.764254,
-    "lon": 12.9042066,
+    "lat": 47.7642006,
+    "lon": 12.9041216,
     "charger_id": "aral",
     "food_id": "burger-king",
     "title": "Aral pulse",
     "badge_class": "bg-aral",
-    "note": "30m zu Burger King",
+    "note": "38m zu Burger King",
     "popup_name": "Aral pulse",
-    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>Aral pulse</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>Burger King</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 30m</div>"
+    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>Aral pulse</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>Burger King</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 38m</div>"
   },
   {
     "lat": 47.7654157,
@@ -1557,9 +1601,9 @@
     "food_id": "burger-king",
     "title": "EnBW",
     "badge_class": "bg-enbw",
-    "note": "249m zu Burger King",
+    "note": "251m zu Burger King",
     "popup_name": "EnBW",
-    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>EnBW</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>Burger King</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 249m</div>"
+    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>EnBW</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>Burger King</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 251m</div>"
   },
   {
     "lat": 48.7052829,
@@ -1901,6 +1945,17 @@
     "note": "279m zu Burger King",
     "popup_name": "EnBW",
     "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>EnBW</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>Burger King</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 279m</div>"
+  },
+  {
+    "lat": 48.4004105,
+    "lon": 9.9703148,
+    "charger_id": "enbw",
+    "food_id": "kfc",
+    "title": "EnBW Energie Baden-Württemberg AG",
+    "badge_class": "bg-enbw",
+    "note": "230m zu KFC",
+    "popup_name": "EnBW Energie Baden-Württemberg AG",
+    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>EnBW Energie Baden-Württemberg AG</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>KFC</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 230m</div>"
   },
   {
     "lat": 48.4026649,
@@ -2684,6 +2739,17 @@
     "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>EnBW Energie Baden-Württemberg AG</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>McDonald's</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 90m</div>"
   },
   {
+    "lat": 48.7753589,
+    "lon": 9.1584198,
+    "charger_id": "enbw",
+    "food_id": "burger-king",
+    "title": "EnBW Energie Baden-Württemberg AG",
+    "badge_class": "bg-enbw",
+    "note": "292m zu Burger King",
+    "popup_name": "EnBW Energie Baden-Württemberg AG",
+    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>EnBW Energie Baden-Württemberg AG</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>Burger King</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 292m</div>"
+  },
+  {
     "lat": 48.3864125,
     "lon": 10.0349549,
     "charger_id": "aral",
@@ -3427,9 +3493,9 @@
     "food_id": "burger-king",
     "title": "EnBW",
     "badge_class": "bg-enbw",
-    "note": "53m zu Burger King",
+    "note": "52m zu Burger King",
     "popup_name": "EnBW",
-    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>EnBW</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>Burger King</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 53m</div>"
+    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>EnBW</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>Burger King</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 52m</div>"
   },
   {
     "lat": 49.2044026,
@@ -3487,6 +3553,28 @@
     "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>EnBW</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>Subway</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 220m</div>"
   },
   {
+    "lat": 48.9828817,
+    "lon": 10.1934024,
+    "charger_id": "enbw",
+    "food_id": "mcdonald",
+    "title": "EnBW Energie Baden-Württemberg AG",
+    "badge_class": "bg-enbw",
+    "note": "232m zu McDonald's",
+    "popup_name": "EnBW Energie Baden-Württemberg AG",
+    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>EnBW Energie Baden-Württemberg AG</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>McDonald's</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 232m</div>"
+  },
+  {
+    "lat": 48.9848683,
+    "lon": 10.1962091,
+    "charger_id": "enbw",
+    "food_id": "mcdonald",
+    "title": "A7 Raststätte Ellwanger Berge Ost",
+    "badge_class": "bg-enbw",
+    "note": "122m zu McDonald's",
+    "popup_name": "A7 Raststätte Ellwanger Berge Ost",
+    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>A7 Raststätte Ellwanger Berge Ost</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>McDonald's</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 122m</div>"
+  },
+  {
     "lat": 48.8370358,
     "lon": 11.4693876,
     "charger_id": "ionity",
@@ -3496,6 +3584,17 @@
     "note": "126m zu McDonald's",
     "popup_name": "HPC-Lader IONITY",
     "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>HPC-Lader IONITY</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>McDonald's</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 126m</div>"
+  },
+  {
+    "lat": 48.8365716,
+    "lon": 11.4721159,
+    "charger_id": "ionity",
+    "food_id": "mcdonald",
+    "title": "HPC-Lader IONITY",
+    "badge_class": "bg-ionity",
+    "note": "67m zu McDonald's",
+    "popup_name": "HPC-Lader IONITY",
+    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>HPC-Lader IONITY</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>McDonald's</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 67m</div>"
   },
   {
     "lat": 49.0420052,
@@ -3727,17 +3826,6 @@
     "note": "38m zu Burger King",
     "popup_name": "Allego",
     "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>Allego</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>Burger King</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 38m</div>"
-  },
-  {
-    "lat": 48.8382876,
-    "lon": 12.119206,
-    "charger_id": "tesla",
-    "food_id": "mcdonald",
-    "title": "Schierling Supercharger",
-    "badge_class": "bg-tesla",
-    "note": "162m zu McDonald's",
-    "popup_name": "Schierling Supercharger",
-    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>Schierling Supercharger</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>McDonald's</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 162m</div>"
   },
   {
     "lat": 48.8391156,
@@ -4004,6 +4092,39 @@
     "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>EnBW</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>McDonald's</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 99m</div>"
   },
   {
+    "lat": 49.1992975,
+    "lon": 9.2324244,
+    "charger_id": "aral",
+    "food_id": "lounge",
+    "title": "Aral pulse",
+    "badge_class": "bg-aral",
+    "note": "47m zu REWE To Go",
+    "popup_name": "Aral pulse",
+    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>Aral pulse</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>REWE To Go</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 47m</div>"
+  },
+  {
+    "lat": 49.1994201,
+    "lon": 9.2333758,
+    "charger_id": "aral",
+    "food_id": "lounge",
+    "title": "Aral pulse",
+    "badge_class": "bg-aral",
+    "note": "25m zu REWE To Go",
+    "popup_name": "Aral pulse",
+    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>Aral pulse</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>REWE To Go</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 25m</div>"
+  },
+  {
+    "lat": 49.1989409,
+    "lon": 9.2330794,
+    "charger_id": "aral",
+    "food_id": "lounge",
+    "title": "Aral pulse",
+    "badge_class": "bg-aral",
+    "note": "34m zu REWE To Go",
+    "popup_name": "Aral pulse",
+    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>Aral pulse</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>REWE To Go</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 34m</div>"
+  },
+  {
     "lat": 49.3778358,
     "lon": 10.1911763,
     "charger_id": "enbw",
@@ -4013,6 +4134,17 @@
     "note": "282m zu Subway",
     "popup_name": "EnBW Energie Baden-Württemberg AG",
     "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>EnBW Energie Baden-Württemberg AG</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>Subway</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 282m</div>"
+  },
+  {
+    "lat": 48.8383006,
+    "lon": 12.1192386,
+    "charger_id": "tesla",
+    "food_id": "mcdonald",
+    "title": "Schierling Supercharger",
+    "badge_class": "bg-tesla",
+    "note": "163m zu McDonald's",
+    "popup_name": "Schierling Supercharger",
+    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>Schierling Supercharger</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>McDonald's</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 163m</div>"
   },
   {
     "lat": 49.0018604,
@@ -4037,15 +4169,15 @@
     "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>Allego</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>Burger King</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 146m</div>"
   },
   {
-    "lat": 49.0034017,
-    "lon": 13.220103,
+    "lat": 49.0034002,
+    "lon": 13.2201017,
     "charger_id": "enbw",
     "food_id": "burger-king",
     "title": "Enbw",
     "badge_class": "bg-enbw",
-    "note": "200m zu Burger King",
+    "note": "199m zu Burger King",
     "popup_name": "Enbw",
-    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>Enbw</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>Burger King</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 200m</div>"
+    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>Enbw</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>Burger King</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 199m</div>"
   },
   {
     "lat": 49.3143644,
@@ -4125,15 +4257,15 @@
     "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>Allego</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>McDonald's</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 249m</div>"
   },
   {
-    "lat": 49.7720666,
-    "lon": 6.6577677,
+    "lat": 49.772155,
+    "lon": 6.6581722,
     "charger_id": "tesla",
     "food_id": "mcdonald",
     "title": "Tesla",
     "badge_class": "bg-tesla",
-    "note": "173m zu McDonald's",
+    "note": "202m zu McDonald's",
     "popup_name": "Tesla",
-    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>Tesla</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>McDonald's</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 173m</div>"
+    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>Tesla</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>McDonald's</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 202m</div>"
   },
   {
     "lat": 49.4539971,
@@ -5140,12 +5272,12 @@
     "lat": 49.8982143,
     "lon": 9.3944877,
     "charger_id": "ionity",
-    "food_id": "nordsee",
+    "food_id": "mcdonald",
     "title": "Ionity",
     "badge_class": "bg-ionity",
-    "note": "102m zu Nordsee",
+    "note": "88m zu McDonald's",
     "popup_name": "Ionity",
-    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>Ionity</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>Nordsee</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 102m</div>"
+    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>Ionity</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>McDonald's</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 88m</div>"
   },
   {
     "lat": 49.7707362,
@@ -5157,6 +5289,17 @@
     "note": "53m zu Burger King",
     "popup_name": "Supercharger Wertheim, Germany - Bettingen",
     "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>Supercharger Wertheim, Germany - Bettingen</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>Burger King</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 53m</div>"
+  },
+  {
+    "lat": 49.768508,
+    "lon": 9.94016,
+    "charger_id": "tesla",
+    "food_id": "mcdonald",
+    "title": "Supercharger Würzburg, Germany",
+    "badge_class": "bg-tesla",
+    "note": "61m zu McDonald's",
+    "popup_name": "Supercharger Würzburg, Germany",
+    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>Supercharger Würzburg, Germany</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>McDonald's</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 61m</div>"
   },
   {
     "lat": 49.9122357,
@@ -5649,9 +5792,9 @@
     "food_id": "lounge",
     "title": "Aral pulse",
     "badge_class": "bg-aral",
-    "note": "38m zu REWE To Go",
+    "note": "34m zu REWE To Go",
     "popup_name": "Aral pulse",
-    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>Aral pulse</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>REWE To Go</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 38m</div>"
+    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>Aral pulse</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>REWE To Go</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 34m</div>"
   },
   {
     "lat": 50.2085908,
@@ -5973,6 +6116,28 @@
     "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>Aral Pulse 300kW</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>Burger King</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 96m</div>"
   },
   {
+    "lat": 50.3245715,
+    "lon": 11.7851448,
+    "charger_id": "allego",
+    "food_id": "burger-king",
+    "title": "fast E",
+    "badge_class": "bg-allego",
+    "note": "51m zu Burger King",
+    "popup_name": "fast E",
+    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>fast E</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>Burger King</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 51m</div>"
+  },
+  {
+    "lat": 50.3247557,
+    "lon": 11.7843297,
+    "charger_id": "allego",
+    "food_id": "burger-king",
+    "title": "Allego",
+    "badge_class": "bg-allego",
+    "note": "85m zu Burger King",
+    "popup_name": "Allego",
+    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>Allego</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>Burger King</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 85m</div>"
+  },
+  {
     "lat": 50.3124082,
     "lon": 11.8810745,
     "charger_id": "enbw",
@@ -6006,15 +6171,15 @@
     "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>Allego</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>McDonald's</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 290m</div>"
   },
   {
-    "lat": 50.0497736,
-    "lon": 14.2933474,
+    "lat": 50.0496482,
+    "lon": 14.2933261,
     "charger_id": "tesla",
     "food_id": "mcdonald",
-    "title": "Zličín Supercharger",
+    "title": "Tesla Supercharger Zličín",
     "badge_class": "bg-tesla",
-    "note": "91m zu McDonald's",
-    "popup_name": "Zličín Supercharger",
-    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>Zličín Supercharger</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>McDonald's</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 91m</div>"
+    "note": "103m zu McDonald's",
+    "popup_name": "Tesla Supercharger Zličín",
+    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>Tesla Supercharger Zličín</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>McDonald's</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 103m</div>"
   },
   {
     "lat": 50.002591,
@@ -6595,9 +6760,9 @@
     "food_id": "lounge",
     "title": "Aral pulse",
     "badge_class": "bg-aral",
-    "note": "35m zu REWE To Go",
+    "note": "29m zu REWE To Go",
     "popup_name": "Aral pulse",
-    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>Aral pulse</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>REWE To Go</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 35m</div>"
+    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>Aral pulse</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>REWE To Go</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 29m</div>"
   },
   {
     "lat": 51.1574539,
@@ -6934,11 +7099,11 @@
     "lon": 9.4858235,
     "charger_id": "enbw",
     "food_id": "burger-king",
-    "title": "EnBW",
+    "title": "EnBW Energie Baden-Württemberg AG",
     "badge_class": "bg-enbw",
     "note": "191m zu Burger King",
-    "popup_name": "EnBW",
-    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>EnBW</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>Burger King</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 191m</div>"
+    "popup_name": "EnBW Energie Baden-Württemberg AG",
+    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>EnBW Energie Baden-Württemberg AG</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>Burger King</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 191m</div>"
   },
   {
     "lat": 50.8520967,
@@ -7117,15 +7282,26 @@
     "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>Aral pulse</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>REWE To Go</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 12m</div>"
   },
   {
+    "lat": 50.7049577,
+    "lon": 12.4971557,
+    "charger_id": "enbw",
+    "food_id": "mcdonald",
+    "title": "EnBW Globus Glück-Auf-Center",
+    "badge_class": "bg-enbw",
+    "note": "286m zu McDonald's",
+    "popup_name": "EnBW Globus Glück-Auf-Center",
+    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>EnBW Globus Glück-Auf-Center</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>McDonald's</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 286m</div>"
+  },
+  {
     "lat": 50.7069218,
     "lon": 12.4977168,
     "charger_id": "allego",
-    "food_id": "subway",
+    "food_id": "mcdonald",
     "title": "Allego Porta Glück-Auf-Center",
     "badge_class": "bg-allego",
-    "note": "251m zu Subway",
+    "note": "250m zu McDonald's",
     "popup_name": "Allego Porta Glück-Auf-Center",
-    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>Allego Porta Glück-Auf-Center</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>Subway</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 251m</div>"
+    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>Allego Porta Glück-Auf-Center</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>McDonald's</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 250m</div>"
   },
   {
     "lat": 50.7426479,
@@ -7832,15 +8008,15 @@
     "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>Aral</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>Burger King</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 64m</div>"
   },
   {
-    "lat": 51.5471504,
-    "lon": 5.9971519,
+    "lat": 51.54714,
+    "lon": 5.9971807,
     "charger_id": "tesla",
     "food_id": "mcdonald",
     "title": "Venray Supercharger",
     "badge_class": "bg-tesla",
-    "note": "161m zu McDonald's",
+    "note": "164m zu McDonald's",
     "popup_name": "Venray Supercharger",
-    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>Venray Supercharger</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>McDonald's</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 161m</div>"
+    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>Venray Supercharger</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>McDonald's</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 164m</div>"
   },
   {
     "lat": 51.2009608,
@@ -8107,6 +8283,17 @@
     "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>Bochum - Ruhr Park Supercharger</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>Nordsee</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 122m</div>"
   },
   {
+    "lat": 51.4942179,
+    "lon": 7.3389152,
+    "charger_id": "aral",
+    "food_id": "burger-king",
+    "title": "Aral Tankstelle Rastplatz Beverbach",
+    "badge_class": "bg-aral",
+    "note": "36m zu Burger King",
+    "popup_name": "Aral Tankstelle Rastplatz Beverbach",
+    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>Aral Tankstelle Rastplatz Beverbach</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>Burger King</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 36m</div>"
+  },
+  {
     "lat": 51.5067272,
     "lon": 7.19204,
     "charger_id": "tesla",
@@ -8360,17 +8547,6 @@
     "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>BP Europe SE</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>REWE To Go</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 45m</div>"
   },
   {
-    "lat": 51.2025851,
-    "lon": 9.4685988,
-    "charger_id": "tesla",
-    "food_id": "mcdonald",
-    "title": "Guxhagen Supercharger",
-    "badge_class": "bg-tesla",
-    "note": "63m zu McDonald's",
-    "popup_name": "Guxhagen Supercharger",
-    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>Guxhagen Supercharger</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>McDonald's</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 63m</div>"
-  },
-  {
     "lat": 51.289002,
     "lon": 9.4752137,
     "charger_id": "allego",
@@ -8501,6 +8677,17 @@
     "note": "60m zu Burger King",
     "popup_name": "Schnellladestation A.T.U Recklinghausen",
     "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>Schnellladestation A.T.U Recklinghausen</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>Burger King</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 60m</div>"
+  },
+  {
+    "lat": 51.6983413,
+    "lon": 7.6711887,
+    "charger_id": "ionity",
+    "food_id": "mcdonald",
+    "title": "IONITY",
+    "badge_class": "bg-ionity",
+    "note": "62m zu McDonald's",
+    "popup_name": "IONITY",
+    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>IONITY</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>McDonald's</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 62m</div>"
   },
   {
     "lat": 51.6172031,
@@ -8696,9 +8883,9 @@
     "food_id": "mcdonald",
     "title": "Sangerhausen Supercharger",
     "badge_class": "bg-tesla",
-    "note": "45m zu McDonald's",
+    "note": "46m zu McDonald's",
     "popup_name": "Sangerhausen Supercharger",
-    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>Sangerhausen Supercharger</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>McDonald's</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 45m</div>"
+    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>Sangerhausen Supercharger</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>McDonald's</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 46m</div>"
   },
   {
     "lat": 51.4507635,
@@ -9086,6 +9273,28 @@
     "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>Allego</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>KFC</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 62m</div>"
   },
   {
+    "lat": 51.2024914,
+    "lon": 9.4685467,
+    "charger_id": "tesla",
+    "food_id": "mcdonald",
+    "title": "Guxhagen Supercharger",
+    "badge_class": "bg-tesla",
+    "note": "52m zu McDonald's",
+    "popup_name": "Guxhagen Supercharger",
+    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>Guxhagen Supercharger</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>McDonald's</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 52m</div>"
+  },
+  {
+    "lat": 51.2025616,
+    "lon": 9.4687659,
+    "charger_id": "ionity",
+    "food_id": "mcdonald",
+    "title": "IONITY",
+    "badge_class": "bg-ionity",
+    "note": "66m zu McDonald's",
+    "popup_name": "IONITY",
+    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>IONITY</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>McDonald's</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 66m</div>"
+  },
+  {
     "lat": 51.2718348,
     "lon": 9.5268781,
     "charger_id": "tesla",
@@ -9108,15 +9317,15 @@
     "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>Tesla Supercharger</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>KFC</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 136m</div>"
   },
   {
-    "lat": 51.6289103,
-    "lon": 9.9224273,
+    "lat": 51.6288846,
+    "lon": 9.9223628,
     "charger_id": "ionity",
     "food_id": "mcdonald",
     "title": "Ionity",
     "badge_class": "bg-ionity",
-    "note": "73m zu McDonald's",
+    "note": "70m zu McDonald's",
     "popup_name": "Ionity",
-    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>Ionity</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>McDonald's</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 73m</div>"
+    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>Ionity</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>McDonald's</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 70m</div>"
   },
   {
     "lat": 51.7310444,
@@ -9306,6 +9515,17 @@
     "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>Harderwijk Supercharger</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>Burger King</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 62m</div>"
   },
   {
+    "lat": 52.3489022,
+    "lon": 5.615391,
+    "charger_id": "allego",
+    "food_id": "subway",
+    "title": "Allego",
+    "badge_class": "bg-allego",
+    "note": "167m zu Subway",
+    "popup_name": "Allego",
+    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>Allego</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>Subway</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 167m</div>"
+  },
+  {
     "lat": 51.9646567,
     "lon": 5.8923897,
     "charger_id": "fastned",
@@ -9463,12 +9683,12 @@
     "lat": 51.9352753,
     "lon": 7.1694152,
     "charger_id": "enbw",
-    "food_id": "burger-king",
-    "title": "EnBW",
+    "food_id": "subway",
+    "title": "EnBW Energie Baden-Württemberg AG",
     "badge_class": "bg-enbw",
-    "note": "220m zu Burger King",
-    "popup_name": "EnBW",
-    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>EnBW</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>Burger King</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 220m</div>"
+    "note": "227m zu Subway",
+    "popup_name": "EnBW Energie Baden-Württemberg AG",
+    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>EnBW Energie Baden-Württemberg AG</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>Subway</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 227m</div>"
   },
   {
     "lat": 51.9095649,
@@ -9889,17 +10109,6 @@
     "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>EnBW</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>Burger King</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 198m</div>"
   },
   {
-    "lat": 52.1263908,
-    "lon": 10.0510322,
-    "charger_id": "enbw",
-    "food_id": "burger-king",
-    "title": "EnBW",
-    "badge_class": "bg-enbw",
-    "note": "43m zu Burger King",
-    "popup_name": "EnBW",
-    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>EnBW</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>Burger King</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 43m</div>"
-  },
-  {
     "lat": 52.1608309,
     "lon": 9.9967609,
     "charger_id": "fastned",
@@ -9944,15 +10153,15 @@
     "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>EnBW Ladestation</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>Nordsee</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 260m</div>"
   },
   {
-    "lat": 52.3331248,
-    "lon": 9.8654893,
+    "lat": 52.3331442,
+    "lon": 9.8655295,
     "charger_id": "enbw",
     "food_id": "nordsee",
     "title": "Wülferode Ost",
     "badge_class": "bg-enbw",
-    "note": "45m zu Nordsee",
+    "note": "42m zu Nordsee",
     "popup_name": "Wülferode Ost",
-    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>Wülferode Ost</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>Nordsee</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 45m</div>"
+    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>Wülferode Ost</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>Nordsee</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 42m</div>"
   },
   {
     "lat": 52.3381656,
@@ -11897,9 +12106,9 @@
     "food_id": "burger-king",
     "title": "Herzsprung Supercharger",
     "badge_class": "bg-tesla",
-    "note": "158m zu Burger King Herzsprung",
+    "note": "158m zu Burger King",
     "popup_name": "Herzsprung Supercharger",
-    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>Herzsprung Supercharger</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>Burger King Herzsprung</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 158m</div>"
+    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>Herzsprung Supercharger</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>Burger King</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 158m</div>"
   },
   {
     "lat": 53.0671376,
@@ -11908,9 +12117,9 @@
     "food_id": "burger-king",
     "title": "allego",
     "badge_class": "bg-allego",
-    "note": "182m zu Burger King Herzsprung",
+    "note": "182m zu Burger King",
     "popup_name": "allego",
-    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>allego</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>Burger King Herzsprung</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 182m</div>"
+    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>allego</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>Burger King</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 182m</div>"
   },
   {
     "lat": 53.1574456,
@@ -12683,17 +12892,6 @@
     "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>EnBW</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>McDonald's</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 245m</div>"
   },
   {
-    "lat": 54.3019676,
-    "lon": 13.09588,
-    "charger_id": "tesla",
-    "food_id": "mcdonald",
-    "title": "Stralsund Supercharger",
-    "badge_class": "bg-tesla",
-    "note": "94m zu McDonald's",
-    "popup_name": "Stralsund Supercharger",
-    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>Stralsund Supercharger</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>McDonald's</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 94m</div>"
-  },
-  {
     "lat": 54.4780152,
     "lon": 9.5449596,
     "charger_id": "tesla",
@@ -12725,6 +12923,17 @@
     "note": "76m zu McDonald's Maribo",
     "popup_name": "Allego",
     "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>Allego</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>McDonald's Maribo</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 76m</div>"
+  },
+  {
+    "lat": 54.3019741,
+    "lon": 13.0959995,
+    "charger_id": "tesla",
+    "food_id": "mcdonald",
+    "title": "Stralsund Supercharger",
+    "badge_class": "bg-tesla",
+    "note": "99m zu McDonald's",
+    "popup_name": "Stralsund Supercharger",
+    "description": "<div style='margin-bottom:4px; font-weight:bold; font-size:1.1em; color:var(--charger-color)'>Stralsund Supercharger</div><div style='display:flex; align-items:center; gap:5px; margin-top:5px;'><span>&#127869;</span><span style='font-weight:600;'>McDonald's</span></div><div style='font-size:0.85em; color:#666; margin-top:2px;'>Entfernung: 99m</div>"
   },
   {
     "lat": 54.9978321,
