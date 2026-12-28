@@ -33,7 +33,11 @@ class Tests(unittest.TestCase):
             self.assertEqual(fetch.call_count,1)
             m=s.load('data.json',[])[0]
             self.assertEqual(m['unique_id'],'node1_node2')
-            self.assertNotEqual(m['food_osm']['timestamp'],m['food_osm']['last_verified'])
+            self.assertNotIn('food_osm',m)
+            self.assertEqual(sorted(m),sorted(s.PUBLISHED))
+            reg=s.load('registry.json',{})['entities']
+            self.assertNotIn('region',reg['node2'])
+            self.assertNotEqual(reg['node2']['timestamp'],reg['node2']['last_verified'])
 
     def test_lifecycle(self):
         with patch.object(s,'strip',side_effect=lambda b:[current]):
@@ -47,7 +51,7 @@ class Tests(unittest.TestCase):
             reg['entities']['node2']['missing_since']='2020-01-01T00:00:00Z'
             s.save('registry.json',reg)
             s.baseline()
-            self.assertEqual(s.load('data.json',[])[0]['food_osm']['id'],3)
+            self.assertEqual(s.load('data.json',[])[0]['unique_id'],'node1_node3')
             current=sample()
             s.baseline()
             self.assertIn(['node2','returned'],s.load('changelog.json',{})['events'])
@@ -82,6 +86,30 @@ class Tests(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             s.baseline()
         self.assertEqual(s.SESSION.post.call_count,2)
+
+    def test_publish(self):
+        with patch.object(s,'strip',return_value=[sample()]):
+            s.baseline()
+        reg=s.load('registry.json',{})
+        self.assertNotIn('region',reg['entities']['node2'])
+        self.assertNotIn('osm_base',reg['entities']['node2'])
+        size=os.path.getsize('registry.json')
+        s.publish()
+        self.assertEqual(len(s.load('data.json',[])),1)
+        self.assertEqual(os.path.getsize('registry.json'),size)
+        text=open('registry.json').read()
+        self.assertNotIn(': ',text)
+        self.assertNotIn('\n  ',text)
+        before=s.load('data.json',[])
+        extra=s.load('registry.json',{})
+        pair=dict(extra['entities']['node2'],id=90,lat=54.0,lon=12.0)
+        extra['entities']['node90']=dict(pair,kind='charger',
+            tags={'amenity':'charging_station','operator':'EnBW'})
+        extra['entities']['node91']=dict(pair,id=91,lat=54.0001,lon=12.0001,kind='food')
+        s.save('registry.json',extra)
+        with self.assertRaises(RuntimeError):
+            s.publish()
+        self.assertEqual(before,s.load('data.json',[]))
 
     def test_smoke(self):
         with patch.object(s,'fetch',return_value=sample()):
