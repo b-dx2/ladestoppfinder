@@ -1,0 +1,95 @@
+name: Karten-Update und OSM-Pruefung
+on:
+  schedule:
+    - cron: '17 2 27 * *'
+    - cron: '41 4 * * 3'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Modus (ausserhalb von main immer nur Minimaltest)
+        type: choice
+        options: [smoke, baseline, audit]
+        default: smoke
+permissions:
+  contents: write
+concurrency:
+  group: ladestoppfinder-v5
+  cancel-in-progress: true
+jobs:
+  scrape-and-update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: ${{ steps.mode.outputs.mode == 'baseline' }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - run: pip install requests
+      - name: Tests
+        run: python -m unittest -v test_registry
+      - name: Modus bestimmen
+        id: mode
+        run: |
+          if [ "${{ github.ref }}" != "refs/heads/main" ]; then
+            MODE=smoke
+          elif [ -n "${{ github.event.inputs.mode }}" ]; then
+            MODE="${{ github.event.inputs.mode }}"
+          elif [ "${{ github.event.schedule }}" = "17 2 27 * *" ]; then
+            MODE=baseline
+          else
+            MODE=audit
+          fi
+          echo "MODE=$MODE" >> "$GITHUB_ENV"
+          echo "mode=$MODE" >> "$GITHUB_OUTPUT"
+          echo "Modus: $MODE"
+      - uses: actions/cache/restore@v4
+        if: steps.mode.outputs.mode == 'baseline'
+        with:
+          path: .cache_overpass
+          key: osm-v4-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: osm-v4-
+      - name: Berlin-Vergleich vor Erstaufnahme
+        if: steps.mode.outputs.mode == 'baseline'
+        run: |
+          if [ -f registry.json ]; then
+            echo "Register vorhanden, Vergleich uebersprungen."
+          else
+            python -u scraper_germany.py smoke
+          fi
+      - name: OSM-Abgleich
+        id: scraper
+        run: python -u scraper_germany.py "$MODE"
+      - uses: actions/cache/save@v4
+        if: failure() && steps.mode.outputs.mode == 'baseline' && steps.scraper.outcome == 'failure'
+        with:
+          path: .cache_overpass
+          key: osm-v4-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Neue Daten speichern
+        if: steps.mode.outputs.mode == 'baseline' && github.ref == 'refs/heads/main'
+        env:
+          STATS: ${{ steps.scraper.outputs.stats_msg }}
+        run: |
+          git config user.name Update-Bot
+          git config user.email bot@noreply.github.com
+          git add data.json meta.js registry.json changelog.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Auto-Update: $STATS"
+            git push
+          fi
+      - name: Telegram
+        if: always() && steps.mode.outputs.mode == 'baseline' && github.ref == 'refs/heads/main'
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TO: ${{ secrets.TELEGRAM_TO }}
+          STATS: ${{ steps.scraper.outputs.stats_msg }}
+          STATUS: ${{ job.status }}
+        run: |
+          if [ -z "$TOKEN" ] || [ -z "$TO" ]; then exit 0; fi
+          if [ "$STATUS" = success ]; then
+            TEXT="Lade-Update: $STATS https://b-dx2.github.io/ladestoppfinder/"
+          else
+            TEXT="Lade-Update fehlgeschlagen. Bitte Lauf auf GitHub pruefen und erneut starten."
+          fi
+          curl -fsS -o /dev/null -X POST https://api.telegram.org/bot${TOKEN}/sendMessage --data-urlencode "chat_id=$TO" --data-urlencode "text=$TEXT"
