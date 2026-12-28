@@ -65,7 +65,7 @@ jobs:
           path: .cache_overpass
           key: osm-v4-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Neue Daten speichern
-        if: steps.mode.outputs.mode == 'baseline' && github.ref == 'refs/heads/main'
+        if: steps.mode.outputs.mode != 'smoke' && github.ref == 'refs/heads/main'
         env:
           STATS: ${{ steps.scraper.outputs.stats_msg }}
         run: |
