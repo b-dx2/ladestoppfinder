@@ -8,7 +8,7 @@ on:
       mode:
         description: Modus (ausserhalb von main immer nur Minimaltest)
         type: choice
-        options: [smoke, baseline, audit]
+        options: [smoke, baseline, audit, publish]
         default: smoke
 permissions:
   contents: write
