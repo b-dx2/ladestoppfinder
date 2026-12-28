@@ -95,3 +95,11 @@ class Tests(unittest.TestCase):
         s.SESSION.post.return_value=Mock(status_code=200, content=b'<osm><meta/><action type="delete"><old><node id="2"/></old></action></osm>')
         s.audit()
         self.assertEqual(before,s.load('registry.json',{}))
+
+    def test_legacy(self):
+        m = dict(lat=52,lon=13,charger_id='enbw',food_id='kfc',unique_id='node1_node2')
+        other = dict(m,lat=51)
+        self.assertEqual(s.legacy_snapshot([m,other],[m])['summary'],{'possible_match':1,'unmatched':1})
+        self.assertEqual(s.legacy_snapshot([m,m],[m])['summary'],{'ambiguous':2})
+        self.assertEqual(s.legacy_snapshot([m],[m,dict(m,unique_id='node3_node4')])['summary'],{'ambiguous':1})
+        self.assertNotIn('last_verified',s.legacy_snapshot([m],[m])['stops'][0])
