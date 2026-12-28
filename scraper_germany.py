@@ -1,29 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""
-Ladestoppfinder - Deutschland-Scraper (Overpass API)
-
-Strategie v3 - nach Diagnoselauf vom 01.08.2026:
-
-Das Kernproblem war nie das Rate-Limit an sich, sondern die Anzahl der
-Requests: 525 Kacheln gegen einen Server mit 2 Slots. Jede Kachel kostete
-zusaetzlich Overhead, obwohl die Datenmenge winzig ist.
-
-Loesung: statt 525 kleiner Kacheln nur noch ~15 grosse Streifen. Overpass
-liefert einen Breitenstreifen Deutschland in einem Rutsch, die Auswertung
-passiert lokal. Das reduziert die Requests um Faktor 35 und macht das
-Rate-Limit praktisch irrelevant.
-
-Weitere Erkenntnisse aus dem Test, die hier umgesetzt sind:
-  - User-Agent ist Pflicht (ohne: 406 bei overpass-api.de, 429 bei anderen)
-  - POST ist deutlich schneller als GET (3.5s statt 9.5s/504)
-  - private.coffee und kumi.systems liefern mit UA nur ReadTimeouts -> raus
-  - osm.ch antwortet 200 mit 0 Elementen -> gefaehrlich, raus
-  - overpass-api.de ist die einzige verlaessliche Quelle
-"""
-
+"""Monthly complete baseline; read-only probes for alternative queries."""
+import argparse
+import html
+import xml.etree.ElementTree as ET
 import os
-import sys
 import json
 import math
 import time
@@ -56,26 +37,17 @@ STRIP_HEIGHT = 0.6
 SEARCH_RADIUS_METERS = 300
 OUTPUT_FILENAME = "data.json"
 CACHE_DIR = ".cache_overpass"
-CACHE_TTL_HOURS = 20
-
-# Mindestanteil erfolgreicher Streifen, damit data.json ersetzt wird.
-MIN_SUCCESS_RATIO = 0.90
-
-# Nur Instanzen, die im Test verwertbare Daten geliefert haben.
-OVERPASS_ENDPOINTS = [
-    "https://overpass-api.de/api/interpreter",
-    "https://overpass.osm.rambler.ru/cgi/interpreter",
-]
-
+CACHE_TTL_HOURS = 72
+ENDPOINT = 'https://overpass-api.de/api/interpreter'
 # Pflichtangabe. Ohne UA: 406 (overpass-api.de) bzw. 429 (nginx-Instanzen).
 USER_AGENT = (
-    "ladestoppfinder/3.0 (monatlicher OSM-Datenabgleich; "
+    "ladestoppfinder/4.0 (monatlicher OSM-Datenabgleich; "
     "+https://github.com/b-dx2/ladestoppfinder)"
 )
 
 QUERY_TIMEOUT = 300         # Overpass-seitig - grosse Streifen brauchen Zeit
 HTTP_TIMEOUT = (20, 360)    # (connect, read) - muss ueber QUERY_TIMEOUT liegen
-MAX_RETRIES = 5
+MAX_RETRIES = 2
 MAX_PAUSE = 120.0
 PAUSE_BETWEEN_STRIPS = 8.0  # bewusst grosszuegig, es sind ja nur ~14 Requests
 
@@ -128,165 +100,75 @@ SESSION.headers.update({
     "Accept-Encoding": "gzip, deflate",
 })
 
-_endpoint_index = 0
-_stats = {"requests": 0, "retries": 0, "rate_limited": 0,
-          "timeouts": 0, "cache_hits": 0}
+def utc():
+    return datetime.datetime.now(datetime.timezone.utc)
 
 
-def current_endpoint():
-    return OVERPASS_ENDPOINTS[_endpoint_index % len(OVERPASS_ENDPOINTS)]
+def stamp(t):
+    return t.strftime('%Y-%m-%dT%H:%M:%SZ')
 
 
-def rotate_endpoint():
-    global _endpoint_index
-    _endpoint_index += 1
-
-
-def reset_endpoint():
-    global _endpoint_index
-    _endpoint_index = 0
-
-
-def wait_for_slot(max_wait=180):
-    """
-    Wartet, bis overpass-api.de einen freien Slot meldet.
-    Bei nur ~14 Requests ist das billig und verhindert 429 zuverlaessig.
-    Rueckgabe False, wenn der Status nicht ermittelbar war.
-    """
-    endpoint = current_endpoint()
-    if "overpass-api.de" not in endpoint:
-        return False
-    try:
-        r = SESSION.get("https://overpass-api.de/api/status", timeout=(10, 25))
-        if r.status_code != 200:
-            return False
-        waits = []
-        for line in r.text.splitlines():
-            line = line.strip()
-            if "slots available now" in line:
-                return True
-            if line.startswith("Slot available after:") and ", in " in line:
-                try:
-                    waits.append(int(line.split(", in ")[1].split(" ")[0]))
-                except (ValueError, IndexError):
-                    pass
-        if waits:
-            secs = max(0, min(min(waits) + 3, max_wait))
-            if secs:
-                print(f" [Slot in {secs}s]", end="", flush=True)
-                time.sleep(secs)
-            return True
-    except requests.RequestException:
-        return False
-    return False
-
-
-def overpass_query(query):
-    """
-    Fuehrt eine Query aus. Rueckgabe: Elementliste oder None bei Endfehler.
-    """
-    delay = 15.0
-
-    for attempt in range(1, MAX_RETRIES + 1):
-        wait_for_slot()
-        endpoint = current_endpoint()
-
+def fetch(query, xml=False):
+    for attempt in range(MAX_RETRIES):
+        res = None
+        delay = 20 * (attempt + 1)
         try:
-            _stats["requests"] += 1
-            t0 = time.time()
-            r = SESSION.post(endpoint, data={"data": query}, timeout=HTTP_TIMEOUT)
-            elapsed = time.time() - t0
-
-            if r.status_code == 200:
-                try:
-                    elements = r.json().get("elements", [])
-                except ValueError:
-                    print(" [kein JSON]", end="", flush=True)
-                else:
-                    print(f" [{elapsed:.0f}s, {len(elements)} Objekte]",
-                          end="", flush=True)
-                    return elements
-
-            elif r.status_code == 406:
-                # Nur ohne User-Agent moeglich - Konfigurationsfehler.
-                print(" [406: User-Agent fehlt]", end="", flush=True)
-                return None
-
-            elif r.status_code == 429:
-                _stats["rate_limited"] += 1
-                ra = r.headers.get("Retry-After")
-                sleep_for = (min(float(ra) + 3, MAX_PAUSE)
-                             if ra and ra.isdigit() else min(delay, MAX_PAUSE))
-                print(f" [429, warte {sleep_for:.0f}s]", end="", flush=True)
-                time.sleep(sleep_for + random.uniform(0, 3))
-                delay *= 2
-                _stats["retries"] += 1
-                continue
-
-            elif r.status_code in (502, 503, 504):
-                # 504 = Overpass hat die Query serverseitig abgebrochen.
-                # Nicht sofort Server wechseln - meist hilft Geduld.
-                _stats["timeouts"] += 1
-                print(f" [{r.status_code}, warte {delay:.0f}s]", end="", flush=True)
-                time.sleep(min(delay, MAX_PAUSE))
-                delay *= 2
-                if attempt >= 3:
-                    rotate_endpoint()
-                _stats["retries"] += 1
-                continue
-
-            else:
-                print(f" [HTTP {r.status_code}]", end="", flush=True)
-
-        except requests.Timeout:
-            _stats["timeouts"] += 1
-            print(" [Client-Timeout]", end="", flush=True)
-        except requests.RequestException as exc:
-            print(f" [{type(exc).__name__}]", end="", flush=True)
-
-        _stats["retries"] += 1
-        time.sleep(min(delay, MAX_PAUSE) + random.uniform(0, 5))
-        delay *= 2
-
-    return None
+            res = SESSION.post(ENDPOINT, data={'data': query}, timeout=HTTP_TIMEOUT,
+                               headers={'Accept': 'application/xml' if xml else 'application/json'})
+            print('HTTP', res.status_code, 'attempt', attempt + 1, flush=True)
+            if res.status_code == 200:
+                if xml:
+                    root = ET.fromstring(res.content)
+                    if root.tag != 'osm' or root.find('.//remark') is not None or root.find('meta') is None:
+                        raise ValueError('Invalid adiff')
+                    return root
+                body = res.json()
+                if not isinstance(body, dict) or body.get('remark') or not isinstance(body.get('elements'), list):
+                    raise ValueError('Incomplete Overpass result')
+                base = body['osm3s']['timestamp_osm_base']
+                if not stamp(utc()-datetime.timedelta(hours=24)) <= base <= stamp(utc()+datetime.timedelta(minutes=10)):
+                    raise ValueError('Unexpected OSM timestamp')
+                return {'base': base, 'checked': stamp(utc()), 'rows': [compact(x) for x in body['elements']]}
+            if res.status_code == 429:
+                retry = res.headers.get('Retry-After', '')
+                if retry.isdigit():
+                    delay = max(delay, int(retry))
+                if delay > MAX_PAUSE:
+                    raise RuntimeError('Rate limited; resume later')
+            elif res.status_code not in (502, 503, 504):
+                res.raise_for_status()
+        except requests.HTTPError:
+            raise
+        except (requests.ConnectionError, requests.Timeout, ValueError, KeyError, ET.ParseError) as exc:
+            print('Rejected:', type(exc).__name__, flush=True)
+        if attempt + 1 < MAX_RETRIES:
+            time.sleep(delay + random.random()*4)
+    if getattr(res, 'status_code', None) in (502, 504):
+        raise TimeoutError('Overpass gateway error')
+    raise RuntimeError('No trustworthy response; resume later')
 
 
-# ============================================================
-# CACHE
-# ============================================================
+def compact(el):
+    lat, lon = get_coords(el)
+    if lat is None or lon is None or el['type'] not in ('node', 'way', 'relation'):
+        raise ValueError('Invalid geometry')
+    return dict(type=el['type'], id=el['id'], version=el['version'], timestamp=el['timestamp'],
+                lat=lat, lon=lon, tags={k:v for k,v in el['tags'].items()
+                if k in ('name','operator','network','brand','amenity','shop','addr:city')})
 
-def cache_path(key_str):
-    key = hashlib.md5(f"{key_str}|{FOOD_REGEX}".encode("utf-8")).hexdigest()
-    return os.path.join(CACHE_DIR, f"{key}.json")
+
+def save(path, value):
+    with open(path+'.tmp', 'w', encoding='utf8') as out:
+        json.dump(value, out, ensure_ascii=False, sort_keys=True, indent=2, allow_nan=False)
+    os.replace(path+'.tmp', path)
 
 
-def cache_read(key_str):
-    path = cache_path(key_str)
+def load(path, default):
     if not os.path.exists(path):
-        return None
-    if (time.time() - os.path.getmtime(path)) / 3600 > CACHE_TTL_HOURS:
-        return None
-    try:
-        with open(path, "r", encoding="utf-8") as f:
-            data = json.load(f)
-        _stats["cache_hits"] += 1
-        return data
-    except (OSError, ValueError):
-        return None
+        return default
+    with open(path, encoding='utf8') as src:
+        return json.load(src)
 
-
-def cache_write(key_str, elements):
-    os.makedirs(CACHE_DIR, exist_ok=True)
-    try:
-        with open(cache_path(key_str), "w", encoding="utf-8") as f:
-            json.dump(elements, f, ensure_ascii=False)
-    except OSError:
-        pass
-
-
-# ============================================================
-# HILFSFUNKTIONEN
-# ============================================================
 
 def get_coords(element):
     if "center" in element:
@@ -305,14 +187,18 @@ def calculate_distance(lat1, lon1, lat2, lon2):
     return R * 2 * math.atan2(math.sqrt(a), math.sqrt(1 - a))
 
 
-def build_query(bbox_str):
-    return f"""[out:json][timeout:{QUERY_TIMEOUT}];
+def build_query(bbox_str, nearby=False):
+    query = f"""[out:json][timeout:{QUERY_TIMEOUT}];
 (
   nwr["amenity"="charging_station"]({bbox_str});
   nwr["amenity"~"^(fast_food|restaurant|cafe|lounge|vending_machine)$"]["name"~"{FOOD_REGEX}",i]({bbox_str});
   nwr["shop"~"^(kiosk|convenience)$"]["name"~"{FOOD_REGEX}",i]({bbox_str});
 );
-out center qt;"""
+out meta center qt;"""
+    if nearby:
+        query = query.replace(f'  nwr["amenity"="charging_station"]({bbox_str});', '')
+        query = query.replace(');\nout', ')->.food;\n(.food; nwr["amenity"="charging_station"](around.food:400););\nout')
+    return query
 
 
 # ============================================================
@@ -455,6 +341,7 @@ def match_pairs(chargers, restaurants):
         charger_name = c["clean_info"]["name"]
 
         matches.append({
+            "charger_osm": reference(c), "food_osm": reference(best_food),
             "lat": c_lat,
             "lon": c_lon,
             "charger_id": c["id_key"],
@@ -465,10 +352,10 @@ def match_pairs(chargers, restaurants):
             "popup_name": charger_name,
             "description": (
                 f"<div style='margin-bottom:4px; font-weight:bold; "
-                f"font-size:1.1em; color:var(--charger-color)'>{charger_name}</div>"
+                f"font-size:1.1em; color:var(--charger-color)'>{html.escape(charger_name)}</div>"
                 f"<div style='display:flex; align-items:center; gap:5px; "
                 f"margin-top:5px;'><span>&#127869;</span>"
-                f"<span style='font-weight:600;'>{food_name}</span></div>"
+                f"<span style='font-weight:600;'>{html.escape(food_name)}</span></div>"
                 f"<div style='font-size:0.85em; color:#666; margin-top:2px;'>"
                 f"Entfernung: {int(closest)}m</div>"
             ),
@@ -493,144 +380,193 @@ def build_strips():
     return strips
 
 
-def main():
-    start = time.time()
-    strips = build_strips()
-
-    print("Ladestoppfinder - Deutschland-Scan v3")
-    print(f"Gebiet: {LAT_START}-{LAT_END} N / {LON_START}-{LON_END} E")
-    print(f"Streifen: {len(strips)} (je {STRIP_HEIGHT} Grad hoch)")
-    print(f"Endpoint: {current_endpoint()}\n")
-
-    all_chargers, all_restaurants = [], []
-    failed = []
-
-    for idx, (lat_min, lon_min, lat_max, lon_max) in enumerate(strips, 1):
-        bbox = f"{lat_min},{lon_min},{lat_max},{lon_max}"
-        print(f"[{idx}/{len(strips)}] Breite {lat_min}-{lat_max} ...",
-              end="", flush=True)
-
-        elements = cache_read(bbox)
-        if elements is None:
-            elements = overpass_query(build_query(bbox))
-            if elements is None:
-                failed.append(bbox)
-                print(" -> FEHLGESCHLAGEN")
-                continue
-            cache_write(bbox, elements)
-        else:
-            print(" [Cache]", end="")
-
-        before_c, before_r = len(all_chargers), len(all_restaurants)
-        classify(elements, all_chargers, all_restaurants)
-        print(f" -> +{len(all_chargers) - before_c} Ladepunkte, "
-              f"+{len(all_restaurants) - before_r} Lokale")
-
-        if idx < len(strips):
-            time.sleep(PAUSE_BETWEEN_STRIPS)
-
-    # Zweiter Anlauf
-    if failed:
-        print(f"\nZweiter Anlauf fuer {len(failed)} Streifen ...")
-        reset_endpoint()
-        still_failed = []
-        for bbox in failed:
-            print(f"  {bbox} ...", end="", flush=True)
-            time.sleep(30)
-            elements = overpass_query(build_query(bbox))
-            if elements is None:
-                still_failed.append(bbox)
-                print(" -> erneut fehlgeschlagen")
-                continue
-            cache_write(bbox, elements)
-            classify(elements, all_chargers, all_restaurants)
-            print(" -> ok")
-        failed = still_failed
-
-    print(f"\nRohdaten: {len(all_chargers)} Ladepunkte, "
-          f"{len(all_restaurants)} Lokale")
-
-    # Streifen ueberlappen an den Raendern nicht, aber ein Objekt kann
-    # doppelt geliefert werden. Erst nach OSM-ID entdoppeln, dann raeumlich.
-    unique = {}
-    for c in all_chargers:
-        unique[(c.get("type"), c.get("id"))] = c
-    all_chargers = deduplicate(list(unique.values()))
-    print(f"Nach Entdopplung: {len(all_chargers)} Ladepunkte")
-
-    matches, seen_ids = [], set()
-    for m in match_pairs(all_chargers, all_restaurants):
-        uid = m.pop("unique_id")
-        if uid not in seen_ids:
-            seen_ids.add(uid)
-            matches.append(m)
-
-    duration = time.time() - start
-    ok_strips = len(strips) - len(failed)
-    ratio = ok_strips / len(strips) if strips else 0
-
-    print(f"\nFertig in {int(duration // 60)}m {int(duration % 60)}s")
-    print(f"Streifen ok: {ok_strips}/{len(strips)} ({ratio:.0%})")
-    print(f"Requests: {_stats['requests']} | Retries: {_stats['retries']} | "
-          f"429: {_stats['rate_limited']} | Timeouts: {_stats['timeouts']} | "
-          f"Cache: {_stats['cache_hits']}")
-
-    # --- Speichern ---
-    old_count = 0
-    if os.path.exists(OUTPUT_FILENAME):
-        try:
-            with open(OUTPUT_FILENAME, "r", encoding="utf-8") as f:
-                old_count = len(json.load(f))
-        except (OSError, ValueError):
-            pass
-
-    new_count = len(matches)
-    diff = new_count - old_count
-    print("-" * 50)
-    print(f"Alt: {old_count} -> Neu: {new_count} (Diff: {diff:+d})")
-
-    abort_reason = None
-    if ratio < MIN_SUCCESS_RATIO:
-        abort_reason = f"nur {ratio:.0%} der Streifen erfolgreich"
-    elif old_count > 0 and new_count < old_count * 0.5:
-        abort_reason = "Ergebnis weniger als halb so gross wie zuvor"
-
-    if abort_reason and old_count > 0:
-        print(f"ABBRUCH: {abort_reason}. data.json bleibt unveraendert.")
-        if "GITHUB_OUTPUT" in os.environ:
-            with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
-                f.write("status=incomplete\n")
-                f.write(f"stats_msg=Lauf abgebrochen: {abort_reason}\n")
-        sys.exit(1)
-
-    tmp = OUTPUT_FILENAME + ".tmp"
-    with open(tmp, "w", encoding="utf-8") as f:
-        json.dump(matches, f, ensure_ascii=False, indent=2)
-    os.replace(tmp, OUTPUT_FILENAME)
-    print(f"Gespeichert: {OUTPUT_FILENAME}")
-
-    monate = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli",
-              "August", "September", "Oktober", "November", "Dezember"]
-    now = datetime.datetime.now()
-    date_str = f"{monate[now.month - 1]} {now.year}"
-    with open("meta.js", "w", encoding="utf-8") as f:
-        f.write(f'const standDaten = "{date_str}";')
-    print(f"meta.js: {date_str}")
-
-    if "GITHUB_STEP_SUMMARY" in os.environ:
-        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
-            f.write("# Karten-Update\n\n| Kennzahl | Wert |\n|---|---|\n")
-            f.write(f"| Vorher | {old_count} |\n| Nachher | {new_count} |\n")
-            f.write(f"| Differenz | **{diff:+d}** |\n")
-            f.write(f"| Streifen ok | {ok_strips}/{len(strips)} |\n")
-            f.write(f"| Requests | {_stats['requests']} |\n")
-            f.write(f"| Laufzeit | {int(duration // 60)}m {int(duration % 60)}s |\n")
-
-    if "GITHUB_OUTPUT" in os.environ:
-        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
-            f.write("status=ok\n")
-            f.write(f"stats_msg={new_count} Eintraege ({diff:+d})\n")
+def key(el):
+    return el['type'] + str(el['id'])
 
 
-if __name__ == "__main__":
-    main()
+def reference(el):
+    return {k: el.get(k) for k in ('type','id','timestamp','version','last_verified','state')}
+
+
+def groups(rows):
+    c, f = [], []
+    classify(rows, c, f)
+    return c, f
+
+
+def pairs(c, f):
+    return match_pairs(deduplicate(sorted(c, key=key)), sorted(f, key=key))
+
+
+def strip(box, depth=0):
+    query = build_query(','.join(map(str, box)))
+    path = os.path.join(CACHE_DIR, hashlib.sha256(query.encode()).hexdigest()+'.json')
+    try:
+        cached = load(path, {})
+        if cached.get('rows') and cached['checked'] > stamp(utc()-datetime.timedelta(hours=CACHE_TTL_HOURS)):
+            print('Cache', box)
+            return [dict(cached, path=path)]
+    except (ValueError, KeyError):
+        pass
+    try:
+        result = fetch(query)
+    except TimeoutError:
+        if depth >= 1:
+            raise
+        south, west, north, east = box
+        mid = (west+east)/2
+        return strip((south,west,north,mid),1) + strip((south,mid,north,east),1)
+    if not result["rows"]:
+        raise RuntimeError("Empty area result")
+    save(path, result)
+    time.sleep(PAUSE_BETWEEN_STRIPS)
+    return [dict(result, path=path)]
+
+
+def legacy_snapshot(previous, output):
+    # Only compare stops. Neither OSM identity nor historical verification is implied.
+    from collections import Counter, defaultdict
+    index = defaultdict(list)
+    for m in output:
+        index[m['charger_id'], m['food_id']].append(m)
+    records = []
+    for p in previous:
+        record = {k:p.get(k) for k in ('lat','lon','charger_id','food_id','title','note')}
+        candidates = [m['unique_id'] for m in index[p['charger_id'],p['food_id']]
+                      if calculate_distance(p['lat'],p['lon'],m['lat'],m['lon']) <= 30]
+        record['candidates'] = candidates
+        records.append(record)
+    uses = Counter(uid for r in records for uid in r['candidates'])
+    for r in records:
+        ids = r['candidates']
+        r['comparison'] = ('unmatched' if not ids else 'possible_match'
+                           if len(ids)==1 and uses[ids[0]]==1 else 'ambiguous')
+    return {'source':'data.json','commit':os.getenv('GITHUB_SHA'), 'stops':records,
+            'summary':dict(Counter(r['comparison'] for r in records))}
+
+
+def baseline():
+    old = load('registry.json', {'entities':{}, 'counts':{}})
+    previous = load(OUTPUT_FILENAME, [])
+    os.makedirs(CACHE_DIR, exist_ok=True)
+    seen, counts, events = {}, {}, []
+    for box in build_strips():
+        label = ','.join(map(str,box))
+        print('Region', label, flush=True)
+        chunks = strip(box)
+        rows = {}
+        for chunk in sorted(chunks, key=lambda x:x['base']):
+            for el in chunk['rows']:
+                rows[key(el)] = dict(el, last_verified=chunk['checked'], osm_base=chunk['base'])
+        c,f = groups(rows.values())
+        counts[label] = [len(c),len(f)]
+        if any(n < max(1, prev*.7) for n,prev in zip(counts[label],old['counts'].get(label,[0,0]))):
+            for chunk in chunks:
+                if 'path' in chunk:
+                    os.remove(chunk['path'])
+            raise RuntimeError('Suspicious regional counts: '+label)
+        for kind, items in [('charger', c), ('food', f)]:
+            for el in items:
+                uid = key(el)
+                if uid not in seen or seen[uid]['osm_base'] < el['osm_base']:
+                    seen[uid] = dict(el, kind=kind, region=label)
+    registry = old['entities']
+    now = stamp(utc())
+    for uid, el in seen.items():
+        prev = registry.get(uid)
+        if prev and (el['osm_base'] < prev['osm_base'] or el['version'] < prev['version']):
+            raise RuntimeError('Stale data: '+uid)
+        if not prev or prev['state'] != 'active' or prev['version'] != el['version']:
+            event = 'new' if not prev else ('returned' if prev['state'] != 'active' else 'updated')
+            events.append([uid,event])
+        el.update(first_seen=prev['first_seen'] if prev else el['last_verified'], state='active')
+        registry[uid] = el
+    for uid in registry.keys() - seen.keys():
+        el = registry[uid]
+        if el['state'] == 'active':
+            el.update(state='missing', missing_since=now)
+            events.append([uid,'missing'])
+        elif el['state']=='missing' and el['missing_since'] < stamp(utc()-datetime.timedelta(days=7)):
+            el.update(state='inactive')
+            events.append([uid,'inactive'])
+    def live(kind):
+        return [e for e in registry.values() if e['kind']==kind and e['state']!='inactive']
+    output = pairs(live('charger'),live('food'))
+    if not output or len(output) < .85*len(previous):
+        raise RuntimeError('Unexpected map size')
+    legacy = old.get('legacy')
+    if legacy is None and not old.get('completed'):
+        legacy = legacy_snapshot(previous, output)
+        print('Altbestand:', legacy['summary'])
+        if len(previous) >= 100 and legacy['summary'].get('unmatched',0) > .2*len(previous):
+            raise RuntimeError('Mehr als 20 Prozent der bisherigen Stopps ohne Vergleichstreffer')
+    save('registry.json',dict(entities=registry, counts=counts, completed=now, legacy=legacy))
+    save('changelog.json',dict(at=now, events=sorted(events)))
+    save(OUTPUT_FILENAME,output)
+    months = 'Januar Februar M\u00e4rz April Mai Juni Juli August September Oktober November Dezember'.split()
+    with open('meta.js','w', encoding='utf8') as out:
+        out.write(f'const standDaten = "{months[utc().month-1]} {utc().year}";')
+    stats = f'{len(output)} Stopps ({len(output)-len(previous):+d}); OSM-Objekte: '
+    stats += ', '.join(f'{sum(v==k for _,v in events)} {name}' for k,name in
+                       [('new','neu'),('missing','unklar'),('inactive','inaktiv'),('returned','zurueck')])
+    if not old.get('completed'):
+        stats = f"Erstaufnahme: {len(output)} Stopps, {len(registry)} OSM-Objekte; Altbestand: {legacy['summary']}"
+    print(stats)
+    if os.getenv('GITHUB_OUTPUT'):
+        with open(os.environ['GITHUB_OUTPUT'],'a') as out:
+            print('stats_msg='+stats,file=out)
+
+
+# Compare only, never publish a different selection based on an untested filter.
+def smoke():
+    box = '52.49,13.32,52.55,13.45'
+    samples = []
+    for nearby in (False, True):
+        start = time.monotonic()
+        result = fetch(build_query(box, nearby))
+        print("Sekunden:", round(time.monotonic()-start,2))
+        c,f = groups(result['rows'])
+        found = {m['unique_id'] for m in pairs(c,f) if 52.49<=m['lat']<=52.55 and 13.32<=m['lon']<=13.45}
+        print('nearby',nearby,'objects',len(result['rows']),'chargers',len(c),'food',len(f),'matches',len(found))
+        samples.append(found)
+        if not nearby:
+            time.sleep(8)
+    if not samples[0] or samples[0] != samples[1]:
+        raise RuntimeError('Empty or inconsistent comparison')
+
+
+def audit():
+    # adiff delete can mean a filter change. Do not infer a real closure.
+    entities = load('registry.json', {'entities':{}})['entities']
+    if not entities:
+        print('No baseline yet')
+        return
+    until = utc()-datetime.timedelta(hours=1)
+    since = until-datetime.timedelta(days=7)
+    food = sorted((e for e in entities.values() if e['kind']=='food' and e['state']!='inactive'),key=key)
+    changes = []
+    for i in range(0,len(food),500):
+        selectors = []
+        for kind in ('node','way','relation'):
+            ids = [str(e['id']) for e in food[i:i+500] if e['type']==kind]
+            if ids:
+                selectors.append(f'{kind}(id:{",".join(ids)});')
+        query = f'[out:xml][timeout:120][adiff:"{stamp(since)}","{stamp(until)}"];({"".join(selectors)});out meta center;'
+        root = fetch(query, xml=True)
+        for action in root.findall('action'):
+            obj = next(x for x in action.iter() if x.tag in ('node','way','relation'))
+            changes.append(action.attrib['type']+' '+obj.tag+str(int(obj.attrib['id'])))
+        time.sleep(8)
+    print('OSM changes:',changes)
+    if os.getenv('GITHUB_STEP_SUMMARY'):
+        with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as out:
+            print('### OSM-Pruefliste (keine Schliessungsbestaetigung)',len(changes),file=out)
+            for change in changes:
+                print('-',change,file=out)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('mode', nargs='?', choices=['baseline','smoke','audit'], default='baseline')
+    mode = parser.parse_args().mode
+    {'baseline':baseline,'smoke':smoke,'audit':audit}[mode]()
