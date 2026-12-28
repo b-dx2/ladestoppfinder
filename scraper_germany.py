@@ -159,8 +159,23 @@ def compact(el):
 
 def save(path, value):
     with open(path+'.tmp', 'w', encoding='utf8') as out:
-        json.dump(value, out, ensure_ascii=False, sort_keys=True, indent=2, allow_nan=False)
+        json.dump(value, out, ensure_ascii=False, sort_keys=True,
+                  separators=(',', ':'), allow_nan=False)
     os.replace(path+'.tmp', path)
+
+
+PUBLISHED = ('lat', 'lon', 'charger_id', 'food_id', 'title', 'badge_class',
+             'note', 'popup_name', 'description', 'unique_id')
+
+
+def lean(match):
+    """Nur die Felder, die die Karte im Browser braucht."""
+    return {k: match[k] for k in PUBLISHED if k in match}
+
+
+def slim(entity):
+    """Laufzeitfelder, die sich pro Durchlauf aendern, gehoeren nicht ins Register."""
+    return {k: v for k, v in entity.items() if k not in ('region', 'osm_base')}
 
 
 def load(path, default):
@@ -474,7 +489,8 @@ def baseline():
     now = stamp(utc())
     for uid, el in seen.items():
         prev = registry.get(uid)
-        if prev and (el['osm_base'] < prev['osm_base'] or el['version'] < prev['version']):
+        if prev and (el['last_verified'] < prev['last_verified']
+                     or el['version'] < prev['version']):
             raise RuntimeError('Stale data: '+uid)
         if not prev or prev['state'] != 'active' or prev['version'] != el['version']:
             event = 'new' if not prev else ('returned' if prev['state'] != 'active' else 'updated')
@@ -491,7 +507,7 @@ def baseline():
             events.append([uid,'inactive'])
     def live(kind):
         return [e for e in registry.values() if e['kind']==kind and e['state']!='inactive']
-    output = pairs(live('charger'),live('food'))
+    output = [lean(m) for m in pairs(live('charger'), live('food'))]
     if not output or len(output) < .85*len(previous):
         raise RuntimeError('Unexpected map size')
     legacy = old.get('legacy')
@@ -500,7 +516,8 @@ def baseline():
         print('Altbestand:', legacy['summary'])
         if len(previous) >= 100 and legacy['summary'].get('unmatched',0) > .2*len(previous):
             raise RuntimeError('Mehr als 20 Prozent der bisherigen Stopps ohne Vergleichstreffer')
-    save('registry.json',dict(entities=registry, counts=counts, completed=now, legacy=legacy))
+    saved = {uid: slim(el) for uid, el in registry.items()}
+    save('registry.json',dict(entities=saved, counts=counts, completed=now, legacy=legacy))
     save('changelog.json',dict(at=now, events=sorted(events)))
     save(OUTPUT_FILENAME,output)
     months = 'Januar Februar M\u00e4rz April Mai Juni Juli August September Oktober November Dezember'.split()
@@ -515,6 +532,32 @@ def baseline():
     if os.getenv('GITHUB_OUTPUT'):
         with open(os.environ['GITHUB_OUTPUT'],'a') as out:
             print('stats_msg='+stats,file=out)
+
+
+def publish():
+    """Ausgabe aus dem Register neu erzeugen - ohne Netzzugriff, ohne Auswahl zu aendern."""
+    reg = load('registry.json', {})
+    entities = reg.get('entities') or {}
+    if not entities:
+        raise RuntimeError('Kein Register vorhanden')
+    previous = load(OUTPUT_FILENAME, [])
+
+    def live(kind):
+        return [e for e, v in entities.items() if v['kind'] == kind and v['state'] != 'inactive']
+
+    active = {k: [entities[e] for e in live(k)] for k in ('charger', 'food')}
+    output = [lean(m) for m in pairs(active['charger'], active['food'])]
+    if not output:
+        raise RuntimeError('Leere Ausgabe')
+    if previous and len(output) != len(previous):
+        raise RuntimeError(f'Abweichung zur bisherigen Karte: {len(previous)} -> {len(output)}')
+    reg['entities'] = {uid: slim(el) for uid, el in entities.items()}
+    save('registry.json', reg)
+    save(OUTPUT_FILENAME, output)
+    print(f'{len(output)} Stopps, {len(entities)} OSM-Objekte')
+    if os.getenv('GITHUB_OUTPUT'):
+        with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+            print(f'stats_msg=Ausgabe neu erzeugt: {len(output)} Stopps', file=out)
 
 
 # Compare only, never publish a different selection based on an untested filter.
@@ -567,6 +610,7 @@ def audit():
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('mode', nargs='?', choices=['baseline','smoke','audit'], default='baseline')
+    parser.add_argument('mode', nargs='?',
+                        choices=['baseline', 'smoke', 'audit', 'publish'], default='baseline')
     mode = parser.parse_args().mode
-    {'baseline':baseline,'smoke':smoke,'audit':audit}[mode]()
+    {'baseline': baseline, 'smoke': smoke, 'audit': audit, 'publish': publish}[mode]()
