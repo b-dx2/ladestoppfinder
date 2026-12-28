@@ -423,6 +423,28 @@ def strip(box, depth=0):
     return [dict(result, path=path)]
 
 
+def legacy_snapshot(previous, output):
+    # Only compare stops. Neither OSM identity nor historical verification is implied.
+    from collections import Counter, defaultdict
+    index = defaultdict(list)
+    for m in output:
+        index[m['charger_id'], m['food_id']].append(m)
+    records = []
+    for p in previous:
+        record = {k:p.get(k) for k in ('lat','lon','charger_id','food_id','title','note')}
+        candidates = [m['unique_id'] for m in index[p['charger_id'],p['food_id']]
+                      if calculate_distance(p['lat'],p['lon'],m['lat'],m['lon']) <= 30]
+        record['candidates'] = candidates
+        records.append(record)
+    uses = Counter(uid for r in records for uid in r['candidates'])
+    for r in records:
+        ids = r['candidates']
+        r['comparison'] = ('unmatched' if not ids else 'possible_match'
+                           if len(ids)==1 and uses[ids[0]]==1 else 'ambiguous')
+    return {'source':'data.json','commit':os.getenv('GITHUB_SHA'), 'stops':records,
+            'summary':dict(Counter(r['comparison'] for r in records))}
+
+
 def baseline():
     old = load('registry.json', {'entities':{}, 'counts':{}})
     previous = load(OUTPUT_FILENAME, [])
@@ -472,7 +494,13 @@ def baseline():
     output = pairs(live('charger'),live('food'))
     if not output or len(output) < .85*len(previous):
         raise RuntimeError('Unexpected map size')
-    save('registry.json',dict(entities=registry, counts=counts, completed=now))
+    legacy = old.get('legacy')
+    if legacy is None and not old.get('completed'):
+        legacy = legacy_snapshot(previous, output)
+        print('Altbestand:', legacy['summary'])
+        if len(previous) >= 100 and legacy['summary'].get('unmatched',0) > .2*len(previous):
+            raise RuntimeError('Mehr als 20 Prozent der bisherigen Stopps ohne Vergleichstreffer')
+    save('registry.json',dict(entities=registry, counts=counts, completed=now, legacy=legacy))
     save('changelog.json',dict(at=now, events=sorted(events)))
     save(OUTPUT_FILENAME,output)
     months = 'Januar Februar M\u00e4rz April Mai Juni Juli August September Oktober November Dezember'.split()
@@ -481,6 +509,8 @@ def baseline():
     stats = f'{len(output)} Stopps ({len(output)-len(previous):+d}); OSM-Objekte: '
     stats += ', '.join(f'{sum(v==k for _,v in events)} {name}' for k,name in
                        [('new','neu'),('missing','unklar'),('inactive','inaktiv'),('returned','zurueck')])
+    if not old.get('completed'):
+        stats = f"Erstaufnahme: {len(output)} Stopps, {len(registry)} OSM-Objekte; Altbestand: {legacy['summary']}"
     print(stats)
     if os.getenv('GITHUB_OUTPUT'):
         with open(os.environ['GITHUB_OUTPUT'],'a') as out:
@@ -492,7 +522,9 @@ def smoke():
     box = '52.49,13.32,52.55,13.45'
     samples = []
     for nearby in (False, True):
+        start = time.monotonic()
         result = fetch(build_query(box, nearby))
+        print("Sekunden:", round(time.monotonic()-start,2))
         c,f = groups(result['rows'])
         found = {m['unique_id'] for m in pairs(c,f) if 52.49<=m['lat']<=52.55 and 13.32<=m['lon']<=13.45}
         print('nearby',nearby,'objects',len(result['rows']),'chargers',len(c),'food',len(f),'matches',len(found))
